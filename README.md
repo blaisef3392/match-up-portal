@@ -30,6 +30,43 @@ The proposed request flow is **view → composable or store → service → API 
 
 Implement against the supplied or documented backend contract. This repository owns its Playwright scenarios and fixtures. Automated results remain separate from manual QA observations.
 
+## Reference directory layout
+
+This is a baseline reference copied from the [architecture structure guidelines](.agents/skills/architecture-validation/references/structure.md), not a listing of currently implemented files. Create directories only when needed.
+
+```text
+<application repository root>/
+├── .github/
+│   └── workflows/          # CI checks, Playwright runs, and deployment
+├── package.json            # Dependencies and scripts
+├── tsconfig.json           # TypeScript configuration; may reference other configs
+├── vite.config.ts          # Build settings, aliases, and development proxy
+├── playwright.config.ts    # Browsers, base URL, server startup, and reporting
+├── index.html              # HTML entry point
+├── public/                 # Static files served without build processing
+├── tests/
+│   └── e2e/
+│       ├── fixtures/       # Shared Playwright setup and test-data helpers
+│       └── *.spec.ts       # Browser scenarios for complete user journeys
+└── src/
+    ├── main.ts             # Create app; register router, stores, and plugins
+    ├── App.vue             # Root component and application shell
+    ├── assets/             # Images, fonts, and styles processed by the build
+    ├── router/             # Route definitions, navigation guards, lazy loading
+    ├── layouts/            # Shared page structures
+    ├── views/              # Route-level screens; compose UI and behavior
+    ├── components/         # Reusable UI with focused props and events
+    ├── composables/        # Reactive workflows, lifecycle, loading/error states
+    ├── stores/             # Shared application state when needed
+    ├── services/           # Typed API operations and response-to-UI mappings
+    ├── api/
+    │   ├── client.ts       # HTTP transport, base URL, and common error handling
+    │   └── contracts/      # Backend request/response types
+    ├── configurations/     # Read and validate public frontend configuration
+    ├── types/              # Shared frontend types; keep local types near owners
+    └── utils/              # Pure helpers without Vue state or network access
+```
+
 ## Verification and CI/CD
 
 This repository owns its verification scripts and future `.github/workflows/` pipelines. The coordinator's pipeline does not validate or deploy this application.
